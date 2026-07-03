@@ -169,7 +169,7 @@ export default function Home() {
 
   return (
     <>
-      {titleStage === 6   && (
+      {(titleStage === 6 || titleStage === 7) && (
         <>
           <EmojiRain trigger={false} />
           <FlowerBurst x={burstPos.x} y={burstPos.y} trigger={burstTrigger} />
@@ -185,7 +185,7 @@ export default function Home() {
           setBurstTrigger((t) => t + 1);
         }}
         className={`relative min-h-screen overflow-visible bg-linear-to-br
-       ${(titleStage < 3 || titleStage === 6) && "from-purple-950 via-violet-900 to-fuchsia-700"} ${titleStage === 3 && "from-purple-950 via-rose-900 to-fuchsia-700"}
+       ${(titleStage < 3 || titleStage === 6 || titleStage === 7) && "from-purple-950 via-violet-900 to-fuchsia-700"} ${titleStage === 3 && "from-purple-950 via-rose-900 to-fuchsia-700"}
        ${titleStage === 4 && "from-purple-900 via-rose-800 to-red-600"} ${titleStage === 5 && "from-rose-950 via-red-800 to-rose-600"}
        text-white`}
       >
@@ -206,21 +206,26 @@ export default function Home() {
                 {titleStage === 3 && <>😡</>}
                 {titleStage === 4 && <>😡😡</>}
                 {titleStage === 5 && <>😡😡😡</>}
-                {titleStage === 6 && <>هورااااااا بهت تبریک میگم تو با من آشتی کردی🎈🎉✨</>}
+                {(titleStage === 6 || titleStage === 7) && (
+                  <>هورااااااا بهت تبریک میگم تو با من آشتی کردی🎈🎉✨</>
+                )}
               </h1>
             </div>
 
             <div className="relative mt-6 flex h-56 w-full flex-col items-center justify-start overflow-visible rounded-4xl  p-6 shadow-[inset_0_0_120px_rgba(126,34,206,0.2)] sm:mt-8">
               <button
                 type="button"
-                className={`relative  z-10 mt-8 rounded-full ${titleStage < 6 ? "bg-white" : "bg-fuchsia-500/95"} px-8 py-4 text-base font-semibold ${titleStage < 6 ? "text-violet-900" : "text-white"}  transition duration-300 hover:scale-105  active:scale-95 sm:text-lg`}
+                disabled={titleStage === 6 || titleStage === 7}
+                onClick={() => setTitleStage(7)}
+                className={`relative z-10 mt-8 rounded-full ${titleStage < 6 || titleStage === 7 ? "bg-white text-violet-900" : "bg-fuchsia-500/95 text-white"} px-8 py-4 text-base font-semibold  transition duration-300 hover:scale-105  active:scale-95 sm:text-lg`}
               >
-                {titleStage < 6 ? <>بله حتما</> : <>نه اصلا</>}
+                {titleStage < 6 || titleStage === 7 ? <>بله حتما</> : <>نه اصلا</>}
               </button>
 
               {(moves === 0 || moves === countOfMoves_3) && (
                 <button
                   type="button"
+                  disabled={titleStage === 7}
                   onClick={handleNoClick}
                   className="relative z-10 mt-3 rounded-full border border-white/20 bg-fuchsia-500/95 px-6 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_-25px_rgba(232,121,249,0.9)] transition duration-200 active:scale-95"
                 >
@@ -276,6 +281,7 @@ export default function Home() {
           {/* > */}
           <button
             type="button"
+            disabled={titleStage === 6}
             onClick={handleNoClick}
             className={`fixed z-50 rounded-full border border-white/20 ${titleStage < 6 ? "bg-fuchsia-500/95 text-white" : "bg-white text-violet-900"}
               px-6 py-3 text-sm font-semibold 
@@ -296,6 +302,31 @@ export default function Home() {
           </button>
           {/* </div> */}
         </>
+      )}
+      {titleStage === 7 && (
+        <div className="relative mt-6 flex h-56 w-full flex-col items-center justify-start overflow-visible rounded-4xl  p-6 shadow-[inset_0_0_120px_rgba(126,34,206,0.2)] sm:mt-8">
+          <button
+            type="button"
+            disabled
+            onClick={handleNoClick}
+            className={`fixed z-50 rounded-full border border-white/20 bg-fuchsia-500/95 text-white
+              px-6 py-3 text-sm font-semibold 
+                shadow-[0_20px_50px_-25px_rgba(232,121,249,0.9)] transition duration-200 
+                `}
+            style={{
+              top: `${position.top}%`,
+              left: `${position.left}%`,
+              transform: "translate(-50%, -50%)",
+              width: "144px",
+              height: "48px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            نه اصلا
+          </button>
+        </div>
       )}
     </>
   );
